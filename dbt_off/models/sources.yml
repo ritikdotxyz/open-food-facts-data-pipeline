@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: silver
+    description: >
+      Cleaned, flattened Open Food Facts products written by the Spark job
+      (transformation/bronze_to_silver.py). One row per barcode, stored as Parquet in S3.
+      The external table is created by the `silver_table_ddl` macro.
+    database: awsdatacatalog
+    schema: "{{ var('silver_database', 'off_silver') }}"
+    tables:
+      - name: off_products
+        description: One row per unique, valid barcode (EAN-8 to GTIN-14).
+        columns:
+          - name: code
+            description: Product barcode, digits only.
+            tests:
+              - not_null
+              - unique

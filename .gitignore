@@ -1,0 +1,5 @@
+off_data/
+logs/
+.venv
+
+.env
